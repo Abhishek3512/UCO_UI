@@ -1,0 +1,26 @@
+.header {
+  text-align: center;
+  padding: 10px;
+  background-color: #f3f3f3;
+  border-radius: 8px;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+}
+/* new changes DOWN! */
+table {
+  width: 100%;
+  margin-top: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 5px;
+}
+
+.filter-section {
+  margin-bottom: 15px;
+}
+
+button {
+  margin-left: 10px;
+  padding: 5px 10px;
+}

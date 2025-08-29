@@ -1,0 +1,103 @@
+<!-- <h1 class="form-title">Report: {{ reportId | uppercase }}</h1>
+
+<div class="filter-bar">
+      <mat-form-field appearance="fill" class="dropdown-field">
+      <mat-label>Frequency</mat-label>
+        <mat-select [(value)]="selectedFrequency">
+          <mat-option value="monthly">Monthly</mat-option>
+          <mat-option value="quarterly">Quarterly</mat-option>
+          <mat-option value="yearly">Yearly</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="dropdown-field">
+          <mat-label>Version</mat-label>
+          <mat-select [(value)]="selectedVersion">
+          <mat-option value="1">1</mat-option>
+
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="dropdown-field">
+        <mat-label>Status</mat-label>
+        <mat-select [(value)]="selectedStatus">
+          <mat-option value="final">Final</mat-option>
+          <mat-option value="provisional">Provisional</mat-option>
+        </mat-select>
+      </mat-form-field>  
+
+      <mat-form-field appearance="fill" class="date-field">
+        <mat-label>From Date</mat-label>
+        <input matInput [matDatepicker]="fromPicker" [(ngModel)]="fromDate" name="fromDate" />
+        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="date-field">
+      <mat-label>To Date</mat-label>
+      <input matInput [matDatepicker]="toPicker" [(ngModel)]="toDate" name="toDate" />
+      <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary"
+      (click)="searchReports()"
+      [disabled]="!fromDate || !toDate">Search
+    </button>
+</div>
+
+    <section class="tab-actions">
+      <button matButton="outlined" (click)="switchTab('GenInfo')">General Information</button>
+      <button matButton="outlined" (click)="switchTab('Form_VIII_Main')">Form VIII Main</button>
+      <button matButton="outlined" (click)="switchTab('Annex_1')">Annex I</button>
+      <button matButton="outlined" (click)="switchTab('Annex_2')">Annex II</button>
+      <button matButton="outlined" (click)="switchTab('Annex_3')">Annex III</button>
+
+
+      <span class="action-buttons">
+        <button *ngIf="role === 'user'" (click)="saveChanges()" [disabled]="readOnlyMode || !isSaveVisible" style="margin-left: 10px; background-color: rgb(84, 204, 84); color: white;">Save</button>
+        <button *ngIf="role === 'user'" (click)="checker()">Submit</button>
+        <button *ngIf="role === 'admin'" (click)="approve()">Approve</button>
+        <button *ngIf="role === 'admin'" (click)="reject()">Reject</button>
+        </span>  
+    </section>
+    
+
+    <table *ngIf="selectedTab === 'GenInfo'" mat-table [dataSource]="genInfoData" class="mat-elevation-z1">
+        <ng-container *ngFor="let col of genInfoColumns" [matColumnDef]="col">
+            <th mat-header-cell *matHeaderCellDef>{{ col.replaceAll('_', ' ') }}</th>
+            <td mat-cell *matCellDef="let element"> {{ element[col] }} </td>
+        </ng-container>
+            <tr mat-header-row *matHeaderRowDef="genInfoColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: genInfoColumns;"></tr>
+    </table>
+
+    <table *ngIf="selectedTab === 'Annex_1'" mat-table [dataSource]="annexIData" class="mat-elevation-z1">
+        <ng-container *ngFor="let col of annexIColumns" [matColumnDef]="col">
+            <th mat-header-cell *matHeaderCellDef>{{ col.replaceAll('_', ' ') }}</th>
+            <td mat-cell *matCellDef="let element"> {{ element[col] }} </td>
+        </ng-container>
+            <tr mat-header-row *matHeaderRowDef="annexIColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: annexIColumns;"></tr>
+    </table>
+
+
+    <table *ngIf="selectedTab === 'Annex_2'" mat-table [dataSource]="annexIIData" class="mat-elevation-z1">
+        <ng-container *ngFor="let col of annexIIColumns" [matColumnDef]="col">
+            <th mat-header-cell *matHeaderCellDef>{{ col.replaceAll('_', ' ') }}</th>
+            <td mat-cell *matCellDef="let element"> {{ element[col] }} </td>
+        </ng-container>
+            <tr mat-header-row *matHeaderRowDef="annexIIColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: annexIIColumns;"></tr>
+    </table>
+
+
+    <table *ngIf="selectedTab === 'Annex_3'" mat-table [dataSource]="annexIIIData" class="mat-elevation-z1">
+        <ng-container *ngFor="let col of annexIIIColumns" [matColumnDef]="col">
+            <th mat-header-cell *matHeaderCellDef>{{ col.replaceAll('_', ' ') }}</th>
+            <td mat-cell *matCellDef="let element"> {{ element[col] }} </td>
+        </ng-container>
+            <tr mat-header-row *matHeaderRowDef="annexIIIColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: annexIIIColumns;"></tr>
+    </table>
+ -->

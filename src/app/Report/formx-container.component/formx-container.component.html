@@ -1,0 +1,123 @@
+<h1 class="form-title" > Report: {{ reportId | uppercase }}</h1>
+<button (click)="goBack()"> Home </button>
+
+<div class="filter-bar">
+      <mat-form-field appearance="fill" class="dropdown-field">
+      <mat-label>Frequency</mat-label>
+        <mat-select [(value)]="Frequency">
+          <mat-option value="monthly">Monthly</mat-option>
+          <mat-option value="quarterly">Quarterly</mat-option>
+          <mat-option value="yearly">Yearly</mat-option>
+        </mat-select>
+      </mat-form-field>
+    <!-- Version Dropdown -->
+      <mat-form-field appearance="fill" class="dropdown-field">
+          <mat-label>Version</mat-label>
+          <mat-select [(value)]="Version">
+          <mat-option value="1">1</mat-option>
+          <!-- <mat-option value="2">2</mat-option> -->
+        </mat-select>
+      </mat-form-field>
+    <!-- Status Dropdown -->
+      <mat-form-field appearance="fill" class="dropdown-field">
+        <mat-label>Status</mat-label>
+        <mat-select [(value)]="selectedStatus">
+          <mat-option value="final">Final</mat-option>
+          <mat-option value="provisional">Provisional</mat-option>
+        </mat-select>
+      </mat-form-field>  
+    <!-- From Date -->
+    <mat-form-field appearance="fill" class="date-field">
+        <mat-label>From Date</mat-label>
+        <input matInput [matDatepicker]="fromPicker" [(ngModel)]="fromDate" name="fromDate" />
+        <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+        <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="date-field">
+      <mat-label>To Date</mat-label>
+      <input matInput [matDatepicker]="toPicker" [(ngModel)]="toDate" name="toDate" />
+      <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary"
+      (click)="searchReports()"
+      [disabled]="!fromDate || !toDate">Search
+    </button>
+</div>
+
+    <section class="tab-actions">
+      <button matButton="outlined" (click)="switchTab('GenInfo')">General Information</button>
+      &nbsp;
+      <button matButton="outlined" (click)="switchTab('PART_I')">PART I</button>
+      &nbsp;
+      <button matButton="outlined" (click)="switchTab('PART_II')">PART II</button>
+      &nbsp;
+      <button matButton="outlined" (click)="switchTab('PART_III')">PART III</button>
+      <!-- <button *ngIf="isSaveVisible" (click)="saveChanges()" style="margin-left: 10px; background-color: rgb(84, 204, 84); color: white;">Save </button> -->
+        <span class="action-buttons">
+        <button *ngIf="role === 'user'" (click)="saveChanges()" [disabled]="readOnlyMode || !isSaveVisible" style="margin-left: 10px; background-color: rgb(84, 204, 84); color: white;">Save</button>
+        &nbsp;
+        <button *ngIf="role === 'user'" (click)="checker()">Submit</button>
+        &nbsp;
+        <button *ngIf="role === 'admin'" (click)="approve()">Approve</button>
+        &nbsp;
+        <button *ngIf="role === 'admin'" (click)="reject()">Reject</button>
+        &nbsp;
+        <button mat-raised-button color="primary" style="float: right;" (click)="DataForDate()"[disabled]="!fromDate || !toDate">Create Report </button>
+        </span>  
+    </section>
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" style="width: 100%">
+      <!-- Description -->
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef> Description </th>
+        <td mat-cell *matCellDef="let row"> {{ row.description }} </td>
+      </ng-container>
+     <!-- Value -->
+      <ng-container matColumnDef="value">
+        <th mat-header-cell *matHeaderCellDef> Value </th>
+        <td mat-cell *matCellDef="let row; let i = index">
+          <ng-container *ngIf="role === 'user' && isEditable(row)">
+          <input   *ngIf="!['102', '106', '107','111','114','115','122','128','129','135', '138', '141', '203', '208', '212', '220', '222', '225', '228', '230', '235', '241', '303', '304', '307', '308', '402', '505'].includes(row.code)"
+            type="number" 
+            [(ngModel)]="row.value" 
+            [disabled]="isEditingDisabled"
+            (ngModelChange)="onValueChange()" 
+             [ngModelOptions]="{ updateOn: 'blur' }"
+            style="width: 100px"/>
+            <span *ngIf="['102', '106', '107','111','114','115','122','128','129','135','138', '141', '203', '208', '212', '220', '222', '225', '228', '230', '235', '241', '303', '304', '307', '308', '402', '505'].includes(row.code)">
+            {{ getCalculatedValue(row.code) }}
+            </span>
+          </ng-container>
+
+          <ng-container *ngIf="role === 'admin' || !isEditable(row)">
+          <span>
+          {{ ['102', '106'].includes(row.code) ? getCalculatedValue(row.code) : row.value }}
+          </span>    
+          </ng-container>
+        </td>
+      </ng-container>
+      <!-- Code -->
+      <ng-container matColumnDef="code">
+        <th mat-header-cell *matHeaderCellDef> Code </th>
+        <td mat-cell *matCellDef="let row"> {{ row.code }} </td>
+      </ng-container>
+      <!-- RDate -->
+      <ng-container matColumnDef="rdate">
+        <th mat-header-cell *matHeaderCellDef> Date </th>
+        <td mat-cell *matCellDef="let row"> {{ row.rdate }} </td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef> Status </th>
+        <td mat-cell *matCellDef="let row"> {{ row.status }} </td>
+      </ng-container>
+      
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+      <mat-paginator [length]="totalRecords"
+            [pageSize]="100"
+            [pageSizeOptions]="[50, 100, 200, 400  ]"
+            (page)="onPageChange($event)">
+      </mat-paginator>

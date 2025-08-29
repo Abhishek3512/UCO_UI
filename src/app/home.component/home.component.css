@@ -1,0 +1,25 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+}
+
+.welcome-banner {
+  text-align: center;
+  margin: 20px auto;
+  width: fit-content;
+  padding: 10px;
+  /* background-color: #f3f3f3; */
+  border-radius: 8px;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+}
+
+.column {
+  flex: 1;
+}
+
+.column.right {
+  text-align: right;
+}

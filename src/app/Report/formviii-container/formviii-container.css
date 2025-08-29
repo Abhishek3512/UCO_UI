@@ -1,0 +1,12 @@
+::ng-deep .compact-table .mat-cell,
+::ng-deep .compact-table .mat-header-cell {
+  line-height: 1.2 !important;  
+  vertical-align: middle !important;
+  text-align: center;
+  /* word-break: break-word; */
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  text-align: center;
+  white-space: nowrap;
+}

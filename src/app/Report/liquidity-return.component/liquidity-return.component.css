@@ -1,0 +1,24 @@
+.form-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dropdown-field,
+.date-field {
+  min-width: 160px;
+}
+
+.action-buttons{
+  min-width: auto;
+}
